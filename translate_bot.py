@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -301,7 +302,7 @@ def fetch_facebook_posts(state: dict[str, Any]) -> tuple[list[dict[str, Any]], b
     normalized_items.sort(key=lambda item: item["time_str"])
 
     if is_first_run:
-        state["fb_seen_ids"] = [i["id"] for i in normalized_items][-50:]
+        state["fb_seen_ids"] = [i["id"] for i in normalized_items[:-1]][-50:]
         save_state(state)
         return [normalized_items[-1]], True
 
@@ -317,16 +318,28 @@ def translate_post(client: genai.Client, text: str) -> dict[str, str]:
             "arabic": "(منشور صورة/وسائط بدون نص)",
         }
 
-    response = client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=text,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            response_mime_type="application/json",
-            temperature=0.2,
-        ),
-    )
-    raw = (response.text or "").strip()
+    last_exc = None
+    for attempt in range(3):
+        try:
+            response = client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=text,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    response_mime_type="application/json",
+                    temperature=0.2,
+                ),
+            )
+            raw = (response.text or "").strip()
+            break
+        except Exception as exc:
+            last_exc = exc
+            if attempt < 2 and ("503" in str(exc) or "UNAVAILABLE" in str(exc) or "429" in str(exc)):
+                wait = 5 * (attempt + 1)
+                print(f"Gemini busy ({exc}); retrying in {wait}s...")
+                time.sleep(wait)
+            else:
+                raise last_exc
     data = json.loads(raw)
     return {
         "english": str(data.get("english", "")).strip(),
