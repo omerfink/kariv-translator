@@ -17,7 +17,7 @@ X_USERNAME = "KarivGilad"
 FACEBOOK_PAGE_URL = "https://www.facebook.com/RabbiGiladKariv/"
 FACEBOOK_CHECK_INTERVAL_MINUTES = 15  # Uses onlyNew=True so quiet checks cost $0
 ACTIVE_HOUR_START = 7   # 07:00 Israel time
-ACTIVE_HOUR_END = 23    # 23:00 Israel time
+ACTIVE_HOUR_END = 24    # 23:00 Israel time
 LOCAL_TZ = ZoneInfo("Asia/Jerusalem")
 DEDUP_WINDOW_HOURS = 72
 MAX_RECENT_POSTS = 60
