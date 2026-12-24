@@ -1,0 +1,43 @@
+name: Translate Gilad Kariv Posts (X + Facebook)
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"  # Runs every 5 min (Facebook self-throttles to every 45 min)
+  workflow_dispatch:       # Lets you click "Run workflow" manually to test
+
+permissions:
+  contents: write          # Needed to save state.json back to the repo
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Check X & Facebook, translate, and notify Telegram
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          AR_TELEGRAM_BOT_TOKEN: ${{ secrets.AR_TELEGRAM_BOT_TOKEN }}
+          AR_TELEGRAM_CHAT_ID: ${{ secrets.AR_TELEGRAM_CHAT_ID }}
+        run: python translate_bot.py
+
+      - name: Save state.json if updated
+        run: |
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "Update post tracker state"
+            git push
+          fi
