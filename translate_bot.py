@@ -17,7 +17,7 @@ X_USERNAME = "KarivGilad"
 FACEBOOK_PAGE_URL = "https://www.facebook.com/RabbiGiladKariv/"
 FACEBOOK_CHECK_INTERVAL_MINUTES = 15  # Uses onlyNew=True so quiet checks cost $0
 ACTIVE_HOUR_START = 7   # 07:00 Israel time
-ACTIVE_HOUR_END = 24    # 23:00 Israel time
+ACTIVE_HOUR_END = 24    # 00:00 (midnight) Israel time
 LOCAL_TZ = ZoneInfo("Asia/Jerusalem")
 DEDUP_WINDOW_HOURS = 72
 MAX_RECENT_POSTS = 60
@@ -52,41 +52,37 @@ Rules:
      * MK (before Knesset members' names, e.g., MK Yair Golan)
      * Jews, Arabs, and Druze; secular, religious, traditional, and ultra-Orthodox
      * Israel's Arab citizens; sovereign Israel; Israelis with disabilities
-     * elected officials; local authorities; coalition agreements
+     * elected officials; local authorities; coalition agreements; state authorities
      * values of democracy, equality, and pluralism
      * freedom of expression and creation; democratic resilience; loyalty tests
-     * manifestations of racism and violence; civic engagement
+     * manifestations of racism and violence; Jewish terrorism; civic engagement
      * Administration for Democracy; Division for the Advancement of the LGBTQ+ Community; Administration for Pluralistic Jewish Renewal; Administration for Cultivating Democratic Values
 5. For Arabic, match this official style and terminology:
-   - Register: crisp, elevated institutional/ministerial Modern Standard Arabic (e.g., use "أوعزت بـ" for "הנחיתי/directed", "من باب أولى" for "all the more so", "من الآن فصاعداً" for "from now on", "تحويل المحنة إلى منحة" for turning adversity into opportunity, "تضافر الجهود" for joined efforts, "نصب عينيّ" for keeping top of mind, and natural connectors like "كما", "إن", "أما").
+   - Register: crisp, elevated institutional/ministerial Modern Standard Arabic (e.g., use "أوعزت بـ" for "הנחיתי/directed", "من باب أولى" for "all the more so", "من الآن فصاعداً" for "from now on", "تحويل المحنة إلى منحة" for turning adversity into opportunity, "تضافر الجهود" for joined efforts, "نصب عينيّ" for keeping top of mind, "وقد آن الأوان" for "the time has come", and natural connectors like "كما", "إن", "أما").
    - Inclusive phrasing: use paired gender forms where natural (e.g., "المبدعين والمبدعات", "كل طفل وطفلة", "كل فتى وفتاة", "الرجال والنساء").
    - Preferred names & terms:
      * جِلعاد كَريڤ (Gilad Kariv — always use this exact Arabic spelling)
      * وزير الثقافة والرياضة في دولة إسرائيل (Minister of Culture and Sport of the State of Israel)
      * وزارة الثقافة والرياضة (Ministry of Culture and Sport)
-     * الوزارات الحكومية (government ministries)
-     * الوثائق الرسمية (official documents)
-     * الشعار الرسمي للوزارة (the Ministry's official logo)
-     * منتخبي الجمهور (elected officials / public representatives)
-     * السلطات المحلية (local authorities)
-     * المجتمع المدني (civil society)
+     * الوزارات الحكومية / سلطات الدولة (government ministries / state authorities)
+     * الوثائق الرسمية / الشعار الرسمي للوزارة (official documents / Ministry's official logo)
+     * منتخبي الجمهور / السلطات المحلية / المجتمع المدني (elected officials / local authorities / civil society)
+     * الجيش الإسرائيلي / الشرطة / جهاز الشاباك (IDF / Police / Shin Bet)
      * جميع مواطني إسرائيل: اليهود والعرب والدروز، العلمانيين والمتدينين والتقليديين والحريديم (all citizens of Israel)
-     * المواطنين العرب (Arab citizens)
-     * المدن والبلدات العربية (Arab cities and towns)
+     * المواطنين العرب / المدن والبلدات العربية (Arab citizens / Arab cities and towns)
      * فئات المجتمع الإسرائيلي / شرائح المجتمع الإسرائيلي (segments of Israeli society)
      * الإسرائيليين من ذوي الإعاقة (Israelis with disabilities)
      * وثيقة الاستقلال (Declaration of Independence)
      * قيم الديمقراطية والمساواة والتعددية (values of democracy, equality, and pluralism)
      * مناعة ديمقراطية (חוסן דמוקרטי / democratic resilience)
      * النضال من أجل الديمقراطية الإسرائيلية (struggle for Israeli democracy)
-     * حرية التعبير والإبداع (freedom of expression and creativity)
-     * فرض الرقابة والوصاية (imposing censorship and patronage)
-     * اختبارات الولاء (loyalty tests)
-     * العيش المشترك (shared living / coexistence)
-     * التسامح والاحترام المتبادل (tolerance and mutual respect)
-     * كبح موجة العنصرية والتحريض والعنف (curbing the wave of racism, incitement, and violence)
-     * استئصال مظاهر العنصرية والعنف (eradicating manifestations of racism and violence)
-     * مكافحة العنصرية (combating racism)
+     * حرية التعبير والإبداع / فرض الرقابة والوصاية / اختبارات الولاء
+     * العيش المشترك / التسامح والاحترام المتبادل (coexistence / tolerance and mutual respect)
+     * كبح موجة العنصرية والتحريض والعنف / استئصال مظاهر العنصرية والعنف / مكافحة العنصرية
+     * الأراضي الفلسطينية (Palestinian territories)
+     * اليمين القومي المتطرف / المستوطنون المتطرفون / العنف القومي
+     * الإرهاب اليهودي / بنية تحتية إرهابية (Jewish terrorism / terrorist infrastructure)
+     * التدابير الإدارية / سياسة غضّ الطرف / الحصانة الفعلية / معالجة جذرية
      * يجسد هذا الالتزام (embodies this commitment)
 6. If quoted-post text is included, translate it clearly under a separate label ("Quoted post:" in English, "منشور مقتبس:" in Arabic).
 7. Return ONLY valid JSON with exactly two string keys: "english" and "arabic"."""
@@ -350,6 +346,7 @@ def fetch_facebook_posts(state: dict[str, Any]) -> tuple[list[dict[str, Any]], b
     normalized_items.sort(key=lambda item: item["time_str"])
 
     if is_first_run:
+        # Mark older posts as seen, but leave the newest post to be recorded only after sending
         state["fb_seen_ids"] = [i["id"] for i in normalized_items[:-1]][-50:]
         save_state(state)
         return [normalized_items[-1]], True
@@ -523,6 +520,7 @@ def main() -> None:
     if not (ACTIVE_HOUR_START <= local_now.hour < ACTIVE_HOUR_END):
         print(f"Outside active hours ({local_now.strftime('%H:%M')} Israel time). Skipping scan.")
         return
+
     state = load_state()
     state["recent_posts"] = prune_recent_posts(state.get("recent_posts", []))
     client = genai.Client()  # Reads GEMINI_API_KEY automatically
