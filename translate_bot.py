@@ -13,7 +13,7 @@ from google.genai import types
 # --- Configuration ---
 X_USERNAME = "KarivGilad"
 FACEBOOK_PAGE_URL = "https://www.facebook.com/RabbiGiladKariv/"
-FACEBOOK_CHECK_INTERVAL_MINUTES = 45  # Paced to stay inside Apify's free $5/mo credit
+FACEBOOK_CHECK_INTERVAL_MINUTES = 15  # Uses onlyNew=True so quiet checks cost $0
 DEDUP_WINDOW_HOURS = 72
 MAX_RECENT_POSTS = 60
 
@@ -253,12 +253,14 @@ def fetch_facebook_posts(state: dict[str, Any]) -> tuple[list[dict[str, Any]], b
         return [], False
 
     endpoint = (
-        "https://api.apify.com/v2/actors/apify~facebook-posts-scraper/"
+        "https://api.apify.com/v2/actors/laptime~facebook-posts-scraper/"
         f"run-sync-get-dataset-items?token={APIFY_TOKEN}"
     )
     body = {
-        "startUrls": [{"url": FACEBOOK_PAGE_URL}],
-        "resultsLimit": 5,
+        "startUrls": [FACEBOOK_PAGE_URL],
+        "maxPostsPerPage": 3,
+        "onlyNew": True,
+        "monitorName": "kariv-facebook",
     }
     resp = requests.post(endpoint, json=body, timeout=120)
     resp.raise_for_status()
