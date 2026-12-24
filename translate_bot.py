@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import requests
 from google import genai
@@ -15,6 +16,9 @@ from google.genai import types
 X_USERNAME = "KarivGilad"
 FACEBOOK_PAGE_URL = "https://www.facebook.com/RabbiGiladKariv/"
 FACEBOOK_CHECK_INTERVAL_MINUTES = 15  # Uses onlyNew=True so quiet checks cost $0
+ACTIVE_HOUR_START = 7   # 07:00 Israel time
+ACTIVE_HOUR_END = 23    # 23:00 Israel time
+LOCAL_TZ = ZoneInfo("Asia/Jerusalem")
 DEDUP_WINDOW_HOURS = 72
 MAX_RECENT_POSTS = 60
 
@@ -471,6 +475,10 @@ def process_items(
 
 
 def main() -> None:
+    local_now = datetime.now(LOCAL_TZ)
+    if not (ACTIVE_HOUR_START <= local_now.hour < ACTIVE_HOUR_END):
+        print(f"Outside active hours ({local_now.strftime('%H:%M')} Israel time). Skipping scan.")
+        return
     state = load_state()
     state["recent_posts"] = prune_recent_posts(state.get("recent_posts", []))
     client = genai.Client()  # Reads GEMINI_API_KEY automatically
