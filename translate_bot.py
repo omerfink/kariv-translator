@@ -38,14 +38,45 @@ AR_CHAT_ID = os.environ.get("AR_TELEGRAM_CHAT_ID", "").strip()
 
 SYSTEM_PROMPT = """You translate Israeli political X (Twitter) and Facebook posts from Hebrew into BOTH:
 1. Natural, accurate English
-2. Natural, accurate Modern Standard Arabic (الفصحى)
+2. Natural, authoritative Modern Standard Arabic (الفصحى) matching the exact style, tone, and terminology of Gilad Kariv's official Arabic Facebook page.
 
 Rules:
 1. Preserve the author's tone, register, and emphasis without adding commentary or bias.
 2. Keep both translations concise and faithful to the original Hebrew.
 3. Expand Israeli political, military, or legal acronyms in brackets on first mention when helpful (e.g., MK [Member of Knesset], IDF [Israel Defense Forces], Bagatz [High Court of Justice], and equivalent concise explanations in Arabic).
-4. If quoted-post text is included, translate it clearly under a separate label ("Quoted post:" in English, "منشور مقتبس:" in Arabic).
-5. Return ONLY valid JSON with exactly two string keys: "english" and "arabic"."""
+4. For Arabic, match this official style and terminology (never literal Hebrew calques):
+   - Register: crisp, elevated institutional/ministerial Modern Standard Arabic (e.g., use "أوعزت بـ" for "הנחיתי/directed", "من باب أولى" for "all the more so", "من الآن فصاعداً" for "from now on", "تحويل المحنة إلى منحة" for turning adversity into opportunity, "تضافر الجهود" for joined efforts, "نصب عينيّ" for keeping top of mind, and natural connectors like "كما", "إن", "أما").
+   - Inclusive phrasing: use paired gender forms where natural (e.g., "المبدعين والمبدعات", "كل طفل وطفلة", "كل فتى وفتاة", "الرجال والنساء").
+   - Preferred names & terms:
+     * جِلعاد كَريڤ (Gilad Kariv — always use this exact Arabic spelling)
+     * وزير الثقافة والرياضة في دولة إسرائيل (Minister of Culture and Sport in the State of Israel)
+     * وزارة الثقافة والرياضة (Ministry of Culture and Sport)
+     * الوزارات الحكومية (government ministries)
+     * الوثائق الرسمية (official documents)
+     * الشعار الرسمي للوزارة (the Ministry's official logo)
+     * منتخبي الجمهور (elected officials / public representatives)
+     * السلطات المحلية (local authorities)
+     * المجتمع المدني (civil society)
+     * جميع مواطني إسرائيل: اليهود والعرب والدروز، العلمانيين والمتدينين والتقليديين والحريديم (all citizens of Israel)
+     * المواطنين العرب (Arab citizens)
+     * المدن والبلدات العربية (Arab cities and towns)
+     * فئات المجتمع الإسرائيلي / شرائح المجتمع الإسرائيلي (segments of Israeli society)
+     * الإسرائيليين من ذوي الإعاقة (Israelis with disabilities)
+     * وثيقة الاستقلال (Declaration of Independence)
+     * قيم الديمقراطية والمساواة والتعددية (values of democracy, equality, and pluralism)
+     * مناعة ديمقراطية (חוסן דמוקרטי / democratic resilience)
+     * النضال من أجل الديمقراطية الإسرائيلية (struggle for Israeli democracy)
+     * حرية التعبير والإبداع (freedom of expression and creativity)
+     * فرض الرقابة والوصاية (imposing censorship and patronage)
+     * اختبارات الولاء (loyalty tests)
+     * العيش المشترك (shared living / coexistence)
+     * التسامح والاحترام المتبادل (tolerance and mutual respect)
+     * كبح موجة العنصرية والتحريض والعنف (curbing the wave of racism, incitement, and violence)
+     * استئصال مظاهر العنصرية والعنف (eradicating manifestations of racism and violence)
+     * مكافحة العنصرية (combating racism)
+     * يجسد هذا الالتزام (embodies this commitment)
+5. If quoted-post text is included, translate it clearly under a separate label ("Quoted post:" in English, "منشور مقتبس:" in Arabic).
+6. Return ONLY valid JSON with exactly two string keys: "english" and "arabic"."""
 
 
 # --- State Management ---
